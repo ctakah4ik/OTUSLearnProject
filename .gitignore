@@ -1,0 +1,20 @@
+# Unreal Engine
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+
+# IDE
+*.sln
+*.vcxproj*
+*.xcodeproj
+*.xcworkspace
+*.idea/
+
+# Build
+Build/
+
+# OS
+.DS_Store
+Thumbs.db
