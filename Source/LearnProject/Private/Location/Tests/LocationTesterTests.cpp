@@ -1,3 +1,5 @@
+#if WITH_EDITOR
+
 #include "Misc/AutomationTest.h"
 #include "Location/LocationTester.h"
 #include "Engine/World.h"
@@ -45,3 +47,5 @@ bool FLocationTesterValidTargetTest::RunTest(const FString& Parameters)
 	MockActor->Destroy();
 	return true;
 }
+
+#endif // WITH_EDITOR
