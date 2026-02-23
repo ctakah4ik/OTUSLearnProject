@@ -30,6 +30,7 @@ public class LearnProject : ModuleRules
 
 		PublicIncludePaths.AddRange(new string[] {
 			"LearnProject",
+			"LearnProject/Lessons",
 			"LearnProject/Variant_Platforming",
 			"LearnProject/Variant_Platforming/Animation",
 			"LearnProject/Variant_Combat",
