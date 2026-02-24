@@ -17,6 +17,18 @@ class LEARNPROJECT_API APlayerCharacter : public ABaseCharacter
 public:
 	APlayerCharacter();
 
+	UPROPERTY(EditAnywhere, Category = "Weapon")
+	TSubclassOf<AActor> ModuleActorClass;
+
+	UPROPERTY(EditAnywhere, Category = "Weapon")
+	TSubclassOf<AActor> PluginActorClass;
+
+	UPROPERTY(EditAnywhere, Category = "Weapon")
+	float SpawnDistance = 200.f;
+
+	void SpawnModuleActor();
+	void SpawnPluginActor();
+
 protected:
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
@@ -39,6 +51,14 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Input")
 	TObjectPtr<UInputAction> JumpAction;
 
+	UPROPERTY(EditAnywhere, Category = "Input")
+	TObjectPtr<UInputAction> SpawnModuleActorAction;
+
+	UPROPERTY(EditAnywhere, Category = "Input")
+	TObjectPtr<UInputAction> SpawnPluginActorAction;
+
 	void Move(const FInputActionValue& Value);
 	void Look(const FInputActionValue& Value);
+
+	FVector GetSpawnLocation() const;
 };

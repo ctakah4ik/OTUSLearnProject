@@ -18,7 +18,8 @@ public class LearnProject : ModuleRules
 			"StateTreeModule",
 			"GameplayStateTreeModule",
 			"UMG",
-			"Slate"
+			"Slate",
+			"WeaponModule"
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] { });

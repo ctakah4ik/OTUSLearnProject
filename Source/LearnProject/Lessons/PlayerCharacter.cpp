@@ -29,6 +29,9 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 
 	EnhancedInputComp->BindAction(LookAction, ETriggerEvent::Triggered, this, &APlayerCharacter::Look);
 	EnhancedInputComp->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &APlayerCharacter::Look);
+
+	EnhancedInputComp->BindAction(SpawnModuleActorAction, ETriggerEvent::Started, this, &APlayerCharacter::SpawnModuleActor);
+	EnhancedInputComp->BindAction(SpawnPluginActorAction, ETriggerEvent::Started, this, &APlayerCharacter::SpawnPluginActor);
 }
 
 void APlayerCharacter::Move(const FInputActionValue& Value)
@@ -41,4 +44,25 @@ void APlayerCharacter::Look(const FInputActionValue& Value)
 {
 	const FVector2D Input = Value.Get<FVector2D>();
 	DoLook(Input.X, Input.Y);
+}
+
+FVector APlayerCharacter::GetSpawnLocation() const
+{
+	const FRotator YawRotation(0.f, GetControlRotation().Yaw, 0.f);
+	const FVector ForwardDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
+	return GetActorLocation() + ForwardDirection * SpawnDistance;
+}
+
+void APlayerCharacter::SpawnModuleActor()
+{
+	if (!ModuleActorClass) return;
+
+	GetWorld()->SpawnActor<AActor>(ModuleActorClass, GetSpawnLocation(), GetActorRotation());
+}
+
+void APlayerCharacter::SpawnPluginActor()
+{
+	if (!PluginActorClass) return;
+
+	GetWorld()->SpawnActor<AActor>(PluginActorClass, GetSpawnLocation(), GetActorRotation());
 }
